@@ -4,691 +4,2013 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>OmniStore CMS — All-In-One E-Commerce Platform & Multi-Tenant Store Engine</title>
+  <title>OmniStore — Unified Commerce Engine for Modern Brands</title>
   <meta name="description"
-    content="OmniStore CMS is a modern multi-tenant e-commerce platform. Launch customizable storefronts, manage products with multi-SKU variants, track orders in real time, and connect WhatsApp, Email, and Shipping integrations.">
-  <link rel="stylesheet" href="index.css">
+    content="OmniStore is a multi-tenant e-commerce CMS and commerce engine. Launch storefronts, manage multi-SKU catalogs, process orders, and automate WhatsApp, Email, and Shipping.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&display=swap">
   <link rel="icon"
-    href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 fill=%22%23DFE104%22/><text y=%22.75em%22 x=%22.2em%22 font-family=%22sans-serif%22 font-weight=%22900%22 font-size=%2260%22 fill=%22%23000%22>OS</text></svg>">
+    href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22><circle cx=%2212%22 cy=%2212%22 r=%2211%22 fill=%22%235b7cf0%22/><path d=%22M5 10.2c2.3-1.6 4.7-1.6 7 0s4.7 1.6 7 0M5 14.2c2.3-1.6 4.7-1.6 7 0s4.7 1.6 7 0%22 fill=%22none%22 stroke=%22%23fff%22 stroke-width=%221.8%22 stroke-linecap=%22round%22/></svg>">
+  <style>
+    :root {
+      --ink: #0b1d3a;
+      --ink-2: #1d2f4f;
+      --muted: #52637d;
+      --accent: #5b7cf0;
+      --dot: #2fe0d0;
+      --panel: #0e1f3d;
+      --panel-line: rgba(255, 255, 255, .12);
+      --line: rgba(11, 29, 58, .09);
+      --surface-soft: #f5f8ff;
+      --gut: clamp(20px, 5.7vw, 82px);
+      --ease: cubic-bezier(.22, .7, .2, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html,
+    body {
+      background: #fff;
+      color: var(--ink);
+      font-family: "Inter Tight", system-ui, -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+    }
+
+    /* Atmospheric bowl-glow canvas */
+    .atmo {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background: #fff;
+    }
+
+    #bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    main {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Fixed floating pill navbar */
+    .nav {
+      position: fixed;
+      z-index: 50;
+      top: 20px;
+      left: var(--gut);
+      right: var(--gut);
+      height: 60px;
+      border-radius: 999px;
+      background: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 10px 0 22px;
+      box-shadow: 0 1px 0 rgba(11, 29, 58, .04), 0 10px 30px -18px rgba(11, 29, 58, .25);
+      opacity: 0;
+      transform: translateY(-8px);
+      animation: navin .9s var(--ease) .15s forwards;
+    }
+
+    @keyframes navin {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 17px;
+      font-weight: 500;
+      letter-spacing: -.02em;
+      color: var(--ink);
+      flex-shrink: 0;
+    }
+
+    .navlinks {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      align-items: center;
+      gap: 31px;
+      font-size: 14px;
+      font-weight: 500;
+      letter-spacing: -.005em;
+    }
+
+    .navlinks a {
+      opacity: .92;
+      transition: opacity .2s var(--ease);
+      white-space: nowrap;
+    }
+
+    .navlinks a:hover {
+      opacity: .55;
+    }
+
+    .navright {
+      display: flex;
+      align-items: center;
+      flex-shrink: 0;
+    }
+
+    .login {
+      font-size: 14px;
+      font-weight: 500;
+      padding: 0 14px;
+      transition: padding .35s var(--ease), opacity .2s var(--ease);
+      white-space: nowrap;
+    }
+
+    .login:hover {
+      opacity: .65;
+    }
+
+    .nav.on .login {
+      padding-right: 0;
+    }
+
+    .navcta {
+      width: 42px;
+      height: 42px;
+      overflow: hidden;
+      border-radius: 999px;
+      margin-left: -42px;
+      transform: scale(0);
+      transform-origin: 100% 50%;
+      transition: transform .35s var(--ease), width .65s var(--ease) .22s, margin .35s var(--ease);
+      flex-shrink: 0;
+    }
+
+    .nav.on .navcta {
+      width: 162px;
+      margin-left: 16px;
+      transform: scale(1);
+    }
+
+    .navcta .btn {
+      width: 162px;
+      justify-content: flex-start;
+    }
+
+    .navcta .lbl {
+      opacity: 0;
+      transition: opacity .4s var(--ease) .45s;
+    }
+
+    .nav.on .navcta .lbl {
+      opacity: 1;
+    }
+
+    /* Dot-to-arrow pill button */
+    .btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 42px;
+      padding: 0 46px 0 18px;
+      border-radius: 999px;
+      background: var(--ink);
+      color: #fff;
+      font-size: 13.5px;
+      font-weight: 500;
+      letter-spacing: -.01em;
+      white-space: nowrap;
+      border: none;
+      cursor: pointer;
+      transition: background .25s var(--ease);
+    }
+
+    .btn .dot {
+      position: absolute;
+      right: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--dot);
+      box-shadow: 0 0 10px rgba(47, 224, 208, .7);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: width .45s var(--ease), height .45s var(--ease), right .45s var(--ease), box-shadow .45s var(--ease);
+    }
+
+    .btn .dot svg {
+      width: 12px;
+      height: 12px;
+      opacity: 0;
+      transform: translateX(-4px);
+      transition: opacity .3s var(--ease) .05s, transform .3s var(--ease) .05s;
+    }
+
+    .btn:hover .dot {
+      width: 32px;
+      height: 32px;
+      right: 5px;
+      box-shadow: 0 0 0 rgba(47, 224, 208, 0);
+    }
+
+    .btn:hover .dot svg {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    .btn.lg {
+      height: 62px;
+      padding: 0 62px 0 28px;
+      font-size: 17px;
+    }
+
+    .btn.lg .dot {
+      width: 14px;
+      height: 14px;
+      right: 24px;
+    }
+
+    .btn.lg .dot svg {
+      width: 16px;
+      height: 16px;
+    }
+
+    .btn.lg:hover .dot {
+      width: 48px;
+      height: 48px;
+      right: 7px;
+    }
+
+    .btn.light {
+      background: #fff;
+      color: var(--ink);
+    }
+
+    .btn.outline {
+      background: transparent;
+      color: var(--ink);
+      border: 1px solid rgba(11, 29, 58, .18);
+      padding: 0 24px;
+    }
+
+    .btn.outline:hover {
+      border-color: var(--ink);
+      background: rgba(11, 29, 58, .03);
+    }
+
+    /* Letter reveal shared styles */
+    .w {
+      display: inline-block;
+      white-space: nowrap;
+    }
+
+    .c {
+      display: inline-block;
+      will-change: opacity, filter, color;
+    }
+
+    .fade-up {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+
+    body.ready .fade-up {
+      animation: fu .9s var(--ease) forwards;
+      animation-delay: var(--d, 0s);
+    }
+
+    @keyframes fu {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Scene 1: Hero */
+    .hero {
+      position: relative;
+      height: 100vh;
+      min-height: 640px;
+    }
+
+    .hero h1 {
+      position: absolute;
+      top: 21.5vh;
+      left: var(--gut);
+      font-weight: 400;
+      font-size: clamp(34px, 4.65vw, 70px);
+      line-height: 1.03;
+      letter-spacing: -.035em;
+      white-space: nowrap;
+    }
+
+    .hero .trust {
+      position: absolute;
+      top: 58vh;
+      left: var(--gut);
+      font-size: clamp(15px, 1.28vw, 19px);
+      letter-spacing: -.015em;
+      color: var(--ink-2);
+    }
+
+    .hero .hero-cta {
+      position: absolute;
+      left: var(--gut);
+      bottom: 7.5vh;
+    }
+
+    .logos {
+      position: absolute;
+      right: 0;
+      width: 50%;
+      top: 55vh;
+      bottom: 0;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      grid-template-rows: repeat(2, 1fr);
+    }
+
+    .logos .cell {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #3e4d68;
+    }
+
+    .logos .cell::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 1px;
+      background: linear-gradient(to bottom, rgba(11, 29, 58, .08), rgba(11, 29, 58, .05));
+    }
+
+    .logos .cell:nth-child(n+5)::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 0;
+      height: 1px;
+      background: rgba(11, 29, 58, .06);
+    }
+
+    .mark {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: .06em;
+      white-space: nowrap;
+    }
+
+    .mark svg {
+      height: 20px;
+      width: auto;
+      display: block;
+    }
+
+    .mark.serif {
+      font-family: Georgia, serif;
+      font-weight: 700;
+      font-style: italic;
+      font-size: 15px;
+      letter-spacing: .02em;
+    }
+
+    .mark.wide {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: .32em;
+    }
+
+    .mark.boxed {
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: .02em;
+      border: 2px solid currentColor;
+      border-radius: 4px;
+      padding: 2px 7px;
+      line-height: 1.1;
+    }
+
+    .mark.lower {
+      font-size: 15px;
+      font-weight: 500;
+      letter-spacing: -.01em;
+    }
+
+    .mark.mountain {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: .24em;
+    }
+
+    /* Scene 2: Pinned Statement */
+    .statement {
+      position: relative;
+      height: 306vh;
+      margin-top: -31vh;
+      pointer-events: none;
+    }
+
+    .pin {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+    }
+
+    #stmt {
+      position: absolute;
+      top: 41.5vh;
+      left: 0;
+      right: 0;
+      text-align: center;
+      font-weight: 400;
+      font-size: clamp(20px, 2.8vw, 42px);
+      line-height: 1.16;
+      letter-spacing: -.03em;
+      color: var(--ink);
+      white-space: nowrap;
+      will-change: transform;
+      padding: 0 var(--gut);
+    }
+
+    /* Scene 3: Dark Split */
+    .split {
+      position: relative;
+      z-index: 2;
+      background: var(--panel);
+      color: #fff;
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 58.3% 41.7%;
+    }
+
+    .split .l {
+      position: relative;
+      padding-left: var(--gut);
+      padding-bottom: 10vh;
+    }
+
+    .split .l::before {
+      content: "";
+      position: absolute;
+      left: var(--gut);
+      top: 0;
+      bottom: 0;
+      width: 1px;
+      background: var(--panel-line);
+    }
+
+    .split h2 {
+      font-weight: 400;
+      font-size: clamp(32px, 3.15vw, 48px);
+      line-height: 1.08;
+      letter-spacing: -.03em;
+      padding: 21vh 4vw 0 6.2vw;
+    }
+
+    #row {
+      margin-top: 6.4vh;
+      border-top: 1px solid var(--panel-line);
+      display: grid;
+      grid-template-columns: 1fr 1.05fr;
+      gap: 24px;
+      padding: 3vh 6vw 0 6.2vw;
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity .9s var(--ease), transform .9s var(--ease);
+    }
+
+    #row.on {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    #row h3 {
+      font-weight: 400;
+      font-size: clamp(17px, 1.4vw, 21px);
+      letter-spacing: -.015em;
+    }
+
+    #row p {
+      font-size: clamp(13px, 1.1vw, 16px);
+      line-height: 1.38;
+      color: rgba(255, 255, 255, .52);
+      max-width: 22em;
+    }
+
+    #row p strong {
+      color: #fff;
+      font-weight: 500;
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .split .r {
+      position: relative;
+      overflow: hidden;
+      min-height: 100vh;
+    }
+
+    #ship {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform-origin: 50% 60%;
+      transform: scale(1.08);
+      will-change: transform;
+    }
+
+    /* Shared editorial lower sections */
+    .band {
+      position: relative;
+      z-index: 2;
+      background: #fff;
+      color: var(--ink);
+      padding: clamp(72px, 8vw, 120px) var(--gut);
+    }
+
+    .band.soft {
+      background: var(--surface-soft);
+    }
+
+    .band.navy {
+      background: var(--panel);
+      color: #fff;
+    }
+
+    .wrap {
+      max-width: 1320px;
+      margin: 0 auto;
+    }
+
+    .section-head {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 32px;
+      align-items: end;
+      padding-bottom: 40px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 48px;
+    }
+
+    .band.navy .section-head {
+      border-bottom-color: var(--panel-line);
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 14px;
+    }
+
+    .band.navy .eyebrow {
+      color: #8fe6f4;
+    }
+
+    .eyebrow-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--dot);
+      box-shadow: 0 0 8px rgba(47, 224, 208, .8);
+    }
+
+    .section-title {
+      font-weight: 400;
+      font-size: clamp(30px, 3.2vw, 48px);
+      line-height: 1.07;
+      letter-spacing: -.03em;
+    }
+
+    .section-sub {
+      font-size: 16px;
+      line-height: 1.5;
+      color: var(--muted);
+      max-width: 34em;
+      justify-self: end;
+    }
+
+    .band.navy .section-sub {
+      color: rgba(255, 255, 255, .62);
+    }
+
+    /* Metrics Band */
+    .metrics-band {
+      position: relative;
+      z-index: 2;
+      background: var(--surface-soft);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      padding: 0 var(--gut);
+    }
+
+    .metrics-grid {
+      max-width: 1320px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+    }
+
+    .metric-cell {
+      padding: 40px 28px;
+      border-left: 1px solid var(--line);
+    }
+
+    .metric-cell:first-child {
+      padding-left: 0;
+      border-left: none;
+    }
+
+    .metric-val {
+      font-size: clamp(32px, 3vw, 46px);
+      font-weight: 400;
+      letter-spacing: -.03em;
+      color: var(--ink);
+      line-height: 1;
+    }
+
+    .metric-lbl {
+      margin-top: 10px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    /* Hairline architectural grid cards */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-top: 1px solid var(--line);
+      border-left: 1px solid var(--line);
+    }
+
+    .band.navy .grid-3 {
+      border-top-color: var(--panel-line);
+      border-left-color: var(--panel-line);
+    }
+
+    .arch-card {
+      padding: 36px 32px;
+      border-right: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 28px;
+      background: #fff;
+      transition: background .35s var(--ease);
+    }
+
+    .arch-card:hover {
+      background: #f8faff;
+    }
+
+    .band.navy .arch-card {
+      background: var(--panel);
+      border-right-color: var(--panel-line);
+      border-bottom-color: var(--panel-line);
+    }
+
+    .band.navy .arch-card:hover {
+      background: rgba(255, 255, 255, .035);
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .band.navy .card-top {
+      color: #8fe6f4;
+    }
+
+    .card-num {
+      font-size: 12px;
+      color: rgba(11, 29, 58, .35);
+      letter-spacing: .04em;
+    }
+
+    .band.navy .card-num {
+      color: rgba(255, 255, 255, .32);
+    }
+
+    .arch-card h3 {
+      font-size: 21px;
+      font-weight: 500;
+      letter-spacing: -.02em;
+      margin: 14px 0 10px;
+    }
+
+    .arch-card p {
+      font-size: 14.5px;
+      line-height: 1.52;
+      color: var(--muted);
+    }
+
+    .band.navy .arch-card p {
+      color: rgba(255, 255, 255, .6);
+    }
+
+    .card-meta {
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12.5px;
+      color: var(--ink-2);
+    }
+
+    .band.navy .card-meta {
+      border-top-color: var(--panel-line);
+      color: rgba(255, 255, 255, .75);
+    }
+
+    .pill-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 500;
+      background: rgba(91, 124, 240, .1);
+      color: var(--accent);
+    }
+
+    .band.navy .pill-tag {
+      background: rgba(143, 230, 244, .12);
+      color: #8fe6f4;
+    }
+
+    /* Live Console Preview inside Features */
+    .console-card {
+      margin-top: 48px;
+      border-radius: 16px;
+      background: var(--panel);
+      color: #fff;
+      border: 1px solid var(--panel-line);
+      overflow: hidden;
+      box-shadow: 0 24px 60px -30px rgba(11, 29, 58, .35);
+    }
+
+    .console-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 22px;
+      border-bottom: 1px solid var(--panel-line);
+      font-size: 12.5px;
+      color: rgba(255, 255, 255, .55);
+    }
+
+    .console-dots {
+      display: flex;
+      gap: 7px;
+    }
+
+    .console-dots span {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, .18);
+    }
+
+    .console-live {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      color: #8fe6f4;
+      font-weight: 500;
+    }
+
+    .console-live i {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--dot);
+      box-shadow: 0 0 8px var(--dot);
+      display: inline-block;
+    }
+
+    .console-body {
+      display: grid;
+      grid-template-columns: 240px 1fr;
+    }
+
+    .console-side {
+      padding: 22px 18px;
+      border-right: 1px solid var(--panel-line);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .console-nav {
+      padding: 9px 12px;
+      border-radius: 8px;
+      font-size: 13.5px;
+      color: rgba(255, 255, 255, .62);
+    }
+
+    .console-nav.active {
+      background: rgba(255, 255, 255, .08);
+      color: #fff;
+      font-weight: 500;
+    }
+
+    .console-main {
+      padding: 24px 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .console-kpis {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .console-kpi {
+      padding: 18px 20px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, .04);
+      border: 1px solid var(--panel-line);
+    }
+
+    .console-kpi-lbl {
+      font-size: 12px;
+      color: rgba(255, 255, 255, .52);
+    }
+
+    .console-kpi-val {
+      margin-top: 8px;
+      font-size: 26px;
+      font-weight: 500;
+      letter-spacing: -.02em;
+    }
+
+    .console-feed {
+      border-radius: 12px;
+      background: rgba(255, 255, 255, .03);
+      border: 1px solid var(--panel-line);
+      padding: 16px 20px;
+    }
+
+    .console-feed-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12.5px;
+      color: rgba(255, 255, 255, .55);
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--panel-line);
+      margin-bottom: 8px;
+    }
+
+    .feed-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, .06);
+      font-size: 13.5px;
+    }
+
+    .feed-row:last-child {
+      border-bottom: none;
+    }
+
+    .feed-sub {
+      font-size: 12px;
+      color: rgba(255, 255, 255, .48);
+      margin-top: 2px;
+    }
+
+    .feed-amt {
+      color: #8fe6f4;
+      font-weight: 500;
+    }
+
+    /* Theme swatches */
+    .swatches {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .swatch {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      border: 1px solid rgba(11, 29, 58, .15);
+    }
+
+    /* Pricing */
+    .pricing-controls {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 44px;
+    }
+
+    .switcher {
+      display: inline-flex;
+      padding: 4px;
+      border-radius: 999px;
+      background: #fff;
+      border: 1px solid var(--line);
+      box-shadow: 0 6px 20px -12px rgba(11, 29, 58, .18);
+      gap: 4px;
+    }
+
+    .switcher-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 13.5px;
+      font-weight: 500;
+      padding: 9px 18px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background .25s var(--ease), color .25s var(--ease);
+    }
+
+    .switcher-btn.active {
+      background: var(--ink);
+      color: #fff;
+    }
+
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .price-card {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 36px 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 32px;
+    }
+
+    .price-card.featured {
+      background: var(--panel);
+      color: #fff;
+      border-color: var(--panel);
+      box-shadow: 0 28px 60px -30px rgba(11, 29, 58, .45);
+    }
+
+    .price-num {
+      font-size: 46px;
+      font-weight: 400;
+      letter-spacing: -.035em;
+      margin: 14px 0 6px;
+      line-height: 1;
+    }
+
+    .price-card.featured .price-num {
+      color: #8fe6f4;
+    }
+
+    .price-sub {
+      font-size: 13.5px;
+      color: var(--muted);
+      margin-bottom: 24px;
+    }
+
+    .price-card.featured .price-sub {
+      color: rgba(255, 255, 255, .58);
+    }
+
+    .price-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      font-size: 14.5px;
+      color: var(--ink-2);
+    }
+
+    .price-card.featured .price-list {
+      color: rgba(255, 255, 255, .86);
+    }
+
+    .price-list li {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .check-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .price-card.featured .check-dot {
+      background: var(--dot);
+    }
+
+    .price-card .btn {
+      width: 100%;
+    }
+
+    /* FAQ */
+    .faq-list {
+      max-width: 880px;
+      margin: 0 auto;
+      border-top: 1px solid var(--line);
+    }
+
+    .faq-item {
+      border-bottom: 1px solid var(--line);
+    }
+
+    .faq-q {
+      width: 100%;
+      background: none;
+      border: none;
+      padding: 24px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      text-align: left;
+      font-size: 18px;
+      font-weight: 500;
+      letter-spacing: -.015em;
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    .faq-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 1px solid var(--line);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 16px;
+      transition: transform .3s var(--ease), background .3s var(--ease);
+    }
+
+    .faq-item.active .faq-icon {
+      transform: rotate(45deg);
+      background: var(--ink);
+      color: #fff;
+      border-color: var(--ink);
+    }
+
+    .faq-a {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height .35s var(--ease), padding-bottom .35s var(--ease);
+      font-size: 15px;
+      line-height: 1.6;
+      color: var(--muted);
+    }
+
+    .faq-item.active .faq-a {
+      max-height: 240px;
+      padding-bottom: 24px;
+    }
+
+    /* Footer */
+    .footer {
+      position: relative;
+      z-index: 2;
+      background: var(--panel);
+      color: #fff;
+      padding: 72px var(--gut) 40px;
+      border-top: 1px solid var(--panel-line);
+    }
+
+    .footer-grid {
+      max-width: 1320px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.6fr 1fr 1fr 1fr;
+      gap: 48px;
+      padding-bottom: 56px;
+      border-bottom: 1px solid var(--panel-line);
+    }
+
+    .footer-desc {
+      margin-top: 16px;
+      font-size: 14.5px;
+      line-height: 1.55;
+      color: rgba(255, 255, 255, .58);
+      max-width: 300px;
+    }
+
+    .status-pill {
+      margin-top: 22px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--panel-line);
+      font-size: 12px;
+      color: rgba(255, 255, 255, .82);
+    }
+
+    .status-pill i {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--dot);
+      box-shadow: 0 0 8px var(--dot);
+      display: inline-block;
+    }
+
+    .footer h5 {
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, .45);
+      margin-bottom: 18px;
+    }
+
+    .footer ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      font-size: 14.5px;
+      color: rgba(255, 255, 255, .82);
+    }
+
+    .footer ul a:hover {
+      color: #8fe6f4;
+    }
+
+    .footer-bottom {
+      max-width: 1320px;
+      margin: 28px auto 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12.5px;
+      color: rgba(255, 255, 255, .45);
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    /* Responsive <= 1080px */
+    @media (max-width: 1080px) {
+      .grid-3,
+      .pricing-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .console-body {
+        grid-template-columns: 1fr;
+      }
+
+      .console-side {
+        border-right: none;
+        border-bottom: 1px solid var(--panel-line);
+        flex-direction: row;
+        overflow-x: auto;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    /* Responsive <= 820px (matches spec closely, 0 horizontal scroll at 390px) */
+    @media (max-width: 820px) {
+      .nav {
+        height: 54px;
+        top: 12px;
+        padding: 0 8px 0 16px;
+      }
+
+      .navlinks {
+        display: none;
+      }
+
+      .login {
+        padding: 0 6px;
+      }
+
+      .nav.on .navcta {
+        margin-left: 8px;
+        width: 148px;
+      }
+
+      .navcta .btn {
+        width: 148px;
+        font-size: 12.5px;
+        padding: 0 40px 0 14px;
+      }
+
+      .hero h1 {
+        top: 17vh;
+        right: var(--gut);
+        font-size: 7.4vw;
+        white-space: normal;
+      }
+
+      .hero .trust {
+        top: 44vh;
+      }
+
+      .logos {
+        width: 100%;
+        left: 0;
+        right: 0;
+        top: 50vh;
+        bottom: 18vh;
+      }
+
+      .logos svg + .t {
+        display: none;
+      }
+
+      .mark,
+      .mark.serif,
+      .mark.boxed {
+        font-size: 11px;
+      }
+
+      .console-bar {
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      .switcher {
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+
+      .switcher-btn {
+        font-size: 12.5px;
+        padding: 8px 12px;
+      }
+
+      .hero .hero-cta {
+        bottom: 6vh;
+      }
+
+      #stmt {
+        font-size: 23px;
+        white-space: normal;
+        max-width: 15em;
+        margin: 0 auto;
+      }
+
+      #stmt br {
+        display: none;
+      }
+
+      .split {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto 70vh;
+      }
+
+      .split h2 {
+        padding: 16vh 6vw 0 6vw;
+      }
+
+      #row {
+        grid-template-columns: 1fr;
+        padding: 3vh 6vw 6vh;
+      }
+
+      .split .r {
+        min-height: 70vh;
+      }
+
+      .section-head,
+      .metrics-grid,
+      .grid-3,
+      .pricing-grid,
+      .console-kpis,
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .section-sub {
+        justify-self: start;
+      }
+
+      .metric-cell {
+        border-left: none;
+        border-top: 1px solid var(--line);
+        padding: 24px 0;
+      }
+
+      .metric-cell:first-child {
+        border-top: none;
+      }
+    }
+  </style>
 </head>
 
 <body>
-  <!-- SVG Noise Overlay Filter -->
-  <div class="noise-overlay" aria-hidden="true"></div>
-
-  <!-- Navigation Bar -->
-  <header class="navbar-wrapper">
-    <nav class="nav-container">
-      <!-- Logo Lockup -->
-      <a href="#" class="brand-logo">
-        <div class="brand-icon-box">OS</div>
-        <span class="brand-text">OmniStore <span style="color: var(--accent);">CMS</span></span>
-      </a>
-
-      <!-- Centered Nav Links -->
-      <ul class="nav-links">
-        <li><a href="#features">Features</a></li>
-        <li><a href="#integrations">Apps & Integrations</a></li>
-        <li><a href="#themes">Themes</a></li>
-        <li><a href="#pricing">Pricing</a></li>
-        <li><a href="docs.html">API Docs</a></li>
-        <li><a href="#faq">FAQ</a></li>
-      </ul>
-
-      <!-- Nav Actions -->
-      <div class="nav-actions">
-        <a href="http://localhost:3000" class="btn-secondary" style="padding: 10px 20px; font-size: 12px;">Merchant Login</a>
-        <a href="http://localhost:3000" class="btn-primary" style="padding: 10px 24px; font-size: 12px;">
-          <span>Start Free Store →</span>
-        </a>
-      </div>
-    </nav>
-  </header>
-
-  <!-- Hero Section -->
-  <section class="hero-section">
-    <div class="container">
-      <!-- Tagline Badge -->
-      <div>
-        <span class="badge-tag">
-          <span>⚡</span>
-          <span>ALL-IN-ONE E-COMMERCE PLATFORM & CMS</span>
-        </span>
-      </div>
-
-      <!-- Display Hero Headline -->
-      <h1 class="hero-display-title">
-        BUILD, LAUNCH & GROW YOUR <span class="highlight-accent">ONLINE STORES</span> EFFORTLESSLY.
-      </h1>
-
-      <!-- Subhead Paragraph -->
-      <p class="hero-subhead">
-        OmniStore is a modern multi-tenant e-commerce platform. Design high-converting storefronts, manage products and multi-SKU variants, track orders in real time, and integrate WhatsApp, Email, and Shipping — all from one unified dashboard.
-      </p>
-
-      <!-- CTA Stack -->
-      <div class="hero-cta-stack">
-        <div class="hero-btn-row">
-          <a href="http://localhost:3000" class="btn-primary" style="padding: 18px 44px; font-size: 16px;">
-            <span>Start Free Store →</span>
-          </a>
-          <a href="#features" class="btn-secondary" style="padding: 18px 36px; font-size: 16px;">
-            <span>Explore Features</span>
-          </a>
-        </div>
-        <span class="reassurance-caption">● NO CREDIT CARD REQUIRED • SETUP IN MINUTES • MULTI-STORE READY</span>
-      </div>
-
-      <!-- Value Proposition Strip -->
-      <div class="backed-by-strip">
-        <span class="backed-by-label">Platform Highlights:</span>
-        <span class="partner-tag">RESPONSIVE NEXT.JS STOREFRONTS</span>
-        <span class="partner-tag">MULTI-SKU VARIANT STUDIO</span>
-        <span class="partner-tag">WHATSAPP & EMAIL DISPATCH</span>
-        <span class="partner-tag">REAL-TIME ORDER PIPELINE</span>
-        <span class="partner-tag">MULTI-CURRENCY SUPPORT</span>
-      </div>
-
-      <!-- Live Mockup Window -->
-      <div class="mockup-container">
-        <div class="mockup-header">
-          <div class="mockup-dots">
-            <div class="dot dot-red"></div>
-            <div class="dot dot-yellow"></div>
-            <div class="dot dot-green"></div>
-          </div>
-          <div class="mockup-url-bar">
-            HTTPS://ADMIN.OMNISTORE.COM/DASHBOARD
-          </div>
-          <div style="font-family: var(--font-mono); font-size: 11px; color: var(--accent); font-weight: 700;">
-            ● LIVE SESSION
-          </div>
-        </div>
-
-        <div class="mockup-body">
-          <!-- Sidebar -->
-          <div class="mockup-sidebar">
-            <div class="mockup-nav-item active">
-              <span>📊 Dashboard Overview</span>
-            </div>
-            <div class="mockup-nav-item">
-              <span>📦 Products & Multi-SKU</span>
-            </div>
-            <div class="mockup-nav-item">
-              <span>🛍️ Orders & Fulfillment</span>
-            </div>
-            <div class="mockup-nav-item">
-              <span>🏷️ Discounts & Promotions</span>
-            </div>
-            <div class="mockup-nav-item">
-              <span>🧩 Apps & Integrations</span>
-            </div>
-          </div>
-
-          <!-- Main Content Area -->
-          <div class="mockup-content">
-            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 16px;">
-              <div class="card-brutal" style="padding: 20px;">
-                <div style="font-family: var(--font-display); font-size: 11px; text-transform: uppercase; color: var(--muted-fg); font-weight: 800;">Total Sales Revenue</div>
-                <div id="live-sales-ticker" style="font-family: var(--font-display); font-size: 2rem; font-weight: 800; color: var(--accent); margin-top: 8px;">
-                  $48,920.00
-                </div>
-              </div>
-              <div class="card-brutal" style="padding: 20px;">
-                <div style="font-family: var(--font-display); font-size: 11px; text-transform: uppercase; color: var(--muted-fg); font-weight: 800;">Active Orders</div>
-                <div style="font-family: var(--font-display); font-size: 2rem; font-weight: 800; color: var(--fg); margin-top: 8px;">
-                  1,482
-                </div>
-              </div>
-              <div class="card-brutal" style="padding: 20px;">
-                <div style="font-family: var(--font-display); font-size: 11px; text-transform: uppercase; color: var(--muted-fg); font-weight: 800;">Platform Health</div>
-                <div style="font-family: var(--font-display); font-size: 2rem; font-weight: 800; color: #4ade80; margin-top: 8px;">
-                  100%
-                </div>
-              </div>
-            </div>
-
-            <div class="card-brutal" style="padding: 24px;">
-              <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; border-bottom: 2px solid var(--border); padding-bottom: 12px;">
-                <span style="font-family: var(--font-display); font-size: 13px; font-weight: 800; text-transform: uppercase;">Live Store Activity Feed</span>
-                <span class="badge-tag" style="margin-bottom: 0; padding: 2px 8px; font-size: 10px;">● ACTIVE</span>
-              </div>
-              <div id="live-feed-list" style="display: flex; flex-direction: column; gap: 12px;">
-                <div style="display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--border); font-size: 14px;">
-                  <div>
-                    <div style="font-weight: 700; font-family: var(--font-display); text-transform: uppercase;">Nova Smart Speaker Pro</div>
-                    <div style="color: var(--muted-fg); font-size: 12px; font-family: var(--font-mono);">STORE: NOVA-TECH • MICHAEL S. (PAID)</div>
-                  </div>
-                  <div style="font-family: var(--font-display); font-weight: 800; color: var(--accent); font-size: 16px;">+$189.00</div>
-                </div>
-                <div style="display: flex; justify-content: space-between; align-items: center; padding: 8px 0; font-size: 14px;">
-                  <div>
-                    <div style="font-weight: 700; font-family: var(--font-display); text-transform: uppercase;">Minimalist Leather Tote</div>
-                    <div style="color: var(--muted-fg); font-size: 12px; font-family: var(--font-mono);">STORE: LUXE-ATELIER • ELENA V. (PAID)</div>
-                  </div>
-                  <div style="font-family: var(--font-display); font-weight: 800; color: var(--accent); font-size: 16px;">+$240.00</div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- High-Impact Stats Marquee -->
-  <div class="marquee-container marquee-accent-bg" aria-label="Live Platform Metrics">
-    <div class="marquee-track marquee-fast">
-      <div class="marquee-item"><span>1,480+ ACTIVE STORES</span> <span class="marquee-separator">✦</span></div>
-      <div class="marquee-item"><span>REAL-TIME ORDER TRACKING</span> <span class="marquee-separator">✦</span></div>
-      <div class="marquee-item"><span>WHATSAPP & EMAIL NOTIFICATIONS</span> <span class="marquee-separator">✦</span></div>
-      <div class="marquee-item"><span>MULTI-CURRENCY SUPPORT</span> <span class="marquee-separator">✦</span></div>
-      <div class="marquee-item"><span>RESPONSIVE NEXT.JS STOREFRONTS</span> <span class="marquee-separator">✦</span></div>
-      <div class="marquee-item"><span>APPS & INTEGRATIONS MARKETPLACE</span> <span class="marquee-separator">✦</span></div>
-    </div>
+  <!-- Procedural bowl-glow background canvas -->
+  <div class="atmo" aria-hidden="true">
+    <canvas id="bg" width="96" height="60"></canvas>
   </div>
 
-  <!-- Platform Stats Bar -->
-  <section class="stats-section">
-    <div class="container stats-grid">
-      <div class="stat-item">
-        <div class="stat-num" id="stat-revenue">$48.9M</div>
-        <div class="stat-label">Total Platform Volume</div>
-      </div>
-      <div class="stat-item">
-        <div class="stat-num" id="stat-merchants">1,482</div>
-        <div class="stat-label">Active Merchant Stores</div>
-      </div>
-      <div class="stat-item">
-        <div class="stat-num" id="stat-uptime">99.99%</div>
-        <div class="stat-label">Store Availability</div>
-      </div>
-      <div class="stat-item">
-        <div class="stat-num" id="stat-latency">&lt;200ms</div>
-        <div class="stat-label">Average Storefront Speed</div>
-      </div>
-    </div>
-  </section>
+  <!-- Fixed floating pill navbar -->
+  <header class="nav" id="nav">
+    <a href="#" class="brand" aria-label="OmniStore Home">
+      <svg width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true">
+        <circle cx="11" cy="11" r="11" fill="#5b7cf0" />
+        <path d="M4 9.5c2.3-1.6 4.7-1.6 7 0s4.7 1.6 7 0" stroke="#fff" stroke-width="1.8" stroke-linecap="round" />
+        <path d="M4 13.5c2.3-1.6 4.7-1.6 7 0s4.7 1.6 7 0" stroke="#fff" stroke-width="1.8" stroke-linecap="round" />
+      </svg>
+      <span>OmniStore</span>
+    </a>
 
-  <!-- Core Features Section -->
-  <section class="section-wrapper" id="features">
-    <div class="container">
-      <div class="section-head">
-        <span class="badge-tag">POWERFUL FEATURES</span>
-        <h2 class="section-title">EVERYTHING YOU NEED TO SCALE YOUR ONLINE BUSINESS</h2>
-        <p class="section-subtitle">
-          Built from the ground up for modern retailers, creators, and brands.
-        </p>
-      </div>
+    <nav class="navlinks" aria-label="Primary navigation">
+      <a href="#features">Features</a>
+      <a href="#integrations">Integrations</a>
+      <a href="#themes">Themes</a>
+      <a href="#pricing">Pricing</a>
+      <a href="docs.html">API Docs</a>
+    </nav>
 
-      <div class="features-grid">
-        <!-- Feature 01 -->
-        <div class="card-brutal">
-          <span class="card-num">01</span>
-          <div>
-            <div style="font-size: 28px;">📊</div>
-            <h3 class="feature-card-title">Centralized Store Dashboard</h3>
-            <p class="feature-card-desc">
-              Manage multiple stores, view live revenue KPIs, track registered buyers, and monitor average order values in your store's native currency.
-            </p>
-          </div>
-          <div style="margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--border);">
-            <span style="font-family: var(--font-mono); font-size: 11px; text-transform: uppercase;">MULTI-STORE DASHBOARD</span>
-          </div>
-        </div>
-
-        <!-- Feature 02 -->
-        <div class="card-brutal">
-          <span class="card-num">02</span>
-          <div>
-            <div style="font-size: 28px;">📦</div>
-            <h3 class="feature-card-title">Multi-SKU Variant Studio</h3>
-            <p class="feature-card-desc">
-              Easily configure size, color, and material variants. Set selling prices, strikethrough MRP, private unit costs, and automated inventory tracking.
-            </p>
-          </div>
-          <div style="margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--border);">
-            <span style="font-family: var(--font-mono); font-size: 11px; text-transform: uppercase;">MULTI-SKU INVENTORY</span>
-          </div>
-        </div>
-
-        <!-- Feature 03 -->
-        <div class="card-brutal">
-          <span class="card-num">03</span>
-          <div>
-            <div style="font-size: 28px;">🎨</div>
-            <h3 class="feature-card-title">Stunning Storefront Themes</h3>
-            <p class="feature-card-desc">
-              Switch between professionally designed presets (Nova Tech, Luxe Fashion, Mincom Minimal, Funo). Includes visual mega menus and mobile-first layouts.
-            </p>
-          </div>
-          <div style="margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--border);">
-            <span style="font-family: var(--font-mono); font-size: 11px; text-transform: uppercase;">RESPONSIVE TEMPLATES</span>
-          </div>
-        </div>
-
-        <!-- Feature 04 -->
-        <div class="card-brutal">
-          <span class="card-num">04</span>
-          <div>
-            <div style="font-size: 28px;">🚚</div>
-            <h3 class="feature-card-title">Order & Fulfillment Pipeline</h3>
-            <p class="feature-card-desc">
-              Process orders seamlessly across status stages (Pending, Processing, Shipped, Delivered). Print shipping slips, assign couriers, and issue refunds.
-            </p>
-          </div>
-          <div style="margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--border);">
-            <span style="font-family: var(--font-mono); font-size: 11px; text-transform: uppercase;">ORDER WORKFLOW</span>
-          </div>
-        </div>
-
-        <!-- Feature 05 -->
-        <div class="card-brutal">
-          <span class="card-num">05</span>
-          <div>
-            <div style="font-size: 28px;">🏷️</div>
-            <h3 class="feature-card-title">Discounts & Promotions</h3>
-            <p class="feature-card-desc">
-              Create percentage discounts, fixed vouchers, free shipping offers, and coupon codes. Test discounts with the real-time cart simulator before publishing.
-            </p>
-          </div>
-          <div style="margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--border);">
-            <span style="font-family: var(--font-mono); font-size: 11px; text-transform: uppercase;">CART EVALUATOR</span>
-          </div>
-        </div>
-
-        <!-- Feature 06 -->
-        <div class="card-brutal">
-          <span class="card-num">06</span>
-          <div>
-            <div style="font-size: 28px;">💬</div>
-            <h3 class="feature-card-title">Automated Customer Notifications</h3>
-            <p class="feature-card-desc">
-              Send instant order confirmations, shipping updates, and refund receipts automatically via WhatsApp, Email, and SMS with live delivery logs.
-            </p>
-          </div>
-          <div style="margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--border);">
-            <span style="font-family: var(--font-mono); font-size: 11px; text-transform: uppercase;">MULTICHANNEL ALERTS</span>
-          </div>
-        </div>
+    <div class="navright">
+      <a href="http://localhost:3000" class="login">Login</a>
+      <div class="navcta">
+        <a href="http://localhost:3000" class="btn">
+          <span class="lbl">Start free store</span>
+          <span class="dot" aria-hidden="true">
+            <svg viewBox="0 0 12 12" fill="none">
+              <path d="M4.5 2.5 8 6l-3.5 3.5" stroke="#0b1d3a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </span>
+        </a>
       </div>
     </div>
-  </section>
+  </header>
 
-  <!-- Apps & Integrations Marketplace Section -->
-  <section class="section-wrapper" id="integrations">
-    <div class="container">
-      <div class="section-head">
-        <span class="badge-tag">APPS & INTEGRATIONS</span>
-        <h2 class="section-title">CONNECT YOUR FAVORITE TOOLS IN SECONDS</h2>
-        <p class="section-subtitle">
-          Activate external messaging, email, and logistics providers directly from the OmniStore Apps Marketplace.
-        </p>
+  <main>
+    <!-- Scene 1: Hero -->
+    <section class="hero" id="hero">
+      <h1 id="h1">Meet <span class="hl">OmniStore</span>, your unified<br>engine for online stores</h1>
+      <p class="trust fade-up" style="--d:1.15s">Modern merchants trust OmniStore</p>
+
+      <a href="http://localhost:3000" class="btn lg hero-cta fade-up" style="--d:1.3s">
+        <span>Start free store</span>
+        <span class="dot" aria-hidden="true">
+          <svg viewBox="0 0 12 12" fill="none">
+            <path d="M4.5 2.5 8 6l-3.5 3.5" stroke="#0b1d3a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </span>
+      </a>
+
+      <!-- 4x2 Theme & Integration Wordmark Grid -->
+      <div class="logos" aria-label="Supported themes and integrations">
+        <div class="cell fade-up" style="--d:1.25s">
+          <span class="mark">
+            <svg viewBox="0 0 26 20" fill="none" aria-hidden="true">
+              <path d="M2 7c3.5-2.5 7-2.5 10.5 0s7 2.5 10.5 0" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" />
+              <path d="M2 13.5c3.5-2.5 7-2.5 10.5 0s7 2.5 10.5 0" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" />
+            </svg>
+            <span class="t">NOVATECH</span>
+          </span>
+        </div>
+
+        <div class="cell fade-up" style="--d:1.32s">
+          <span class="mark serif">
+            <span class="t">Luxe Atelier</span>
+          </span>
+        </div>
+
+        <div class="cell fade-up" style="--d:1.39s">
+          <span class="mark">
+            <svg viewBox="0 0 18 20" fill="currentColor" aria-hidden="true">
+              <rect x="1" y="7" width="3.5" height="10" rx="1" />
+              <rect x="7.2" y="2" width="3.5" height="15" rx="1" />
+              <rect x="13.5" y="5" width="3.5" height="12" rx="1" />
+            </svg>
+            <span class="t">MINCOM</span>
+          </span>
+        </div>
+
+        <div class="cell fade-up" style="--d:1.46s">
+          <span class="mark wide">
+            <svg viewBox="0 0 22 20" fill="none" aria-hidden="true">
+              <polygon points="11,2 20,17 2,17" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" />
+            </svg>
+            <span class="t">MAILGUN</span>
+          </span>
+        </div>
+
+        <div class="cell fade-up" style="--d:1.42s">
+          <span class="mark boxed">
+            <span class="t">WATI</span>
+          </span>
+        </div>
+
+        <div class="cell fade-up" style="--d:1.49s">
+          <span class="mark">
+            <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <path d="M4 3v14M16 3v14M4 10h12" stroke="currentColor" stroke-width="3" stroke-linecap="round" />
+            </svg>
+            <span class="t">SHIPROCKET</span>
+          </span>
+        </div>
+
+        <div class="cell fade-up" style="--d:1.56s">
+          <span class="mark lower">
+            <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <circle cx="10" cy="10" r="7.5" stroke="currentColor" stroke-width="2" />
+              <circle cx="10" cy="10" r="2.6" fill="currentColor" />
+            </svg>
+            <span class="t">meta cloud</span>
+          </span>
+        </div>
+
+        <div class="cell fade-up" style="--d:1.63s">
+          <span class="mark mountain">
+            <svg viewBox="0 0 24 20" fill="currentColor" aria-hidden="true">
+              <path d="M1 17 8.5 5l4.2 6.8L16.5 7 23 17H1Z" />
+            </svg>
+            <span class="t">TWILIO</span>
+          </span>
+        </div>
       </div>
+    </section>
 
-      <div class="features-grid">
-        <!-- App 1: Mailgun -->
-        <div class="card-brutal">
+    <!-- Scene 2: Pinned Statement -->
+    <section class="statement" id="statement">
+      <div class="pin">
+        <p id="stmt">OmniStore is a commerce platform <br>that launches storefronts, syncs SKUs, processes orders, <br>connects WhatsApp, email and does anything <br>in between to keep your stores growing</p>
+      </div>
+    </section>
+
+    <!-- Scene 3: Dark Split -->
+    <section class="split" id="split">
+      <div class="l">
+        <h2 id="h2">Commerce engine that operates<br>like your team works</h2>
+        <div id="row">
+          <h3>Multi-tenant stores</h3>
+          <p>
+            <strong>Sell faster. Fulfill more. Stop juggling plugins.</strong>
+            OmniStore unifies Next.js storefronts, multi-SKU inventory, automated WhatsApp &amp; email alerts, and courier manifests in one command center.
+          </p>
+        </div>
+      </div>
+      <div class="r">
+        <img id="ship"
+          src="https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261029_050506_a830ff21-4c71-4272-bc39-b61cacb54463.png&w=1400&q=85"
+          alt="Aerial view of a container ship sailing up a misty fjord">
+      </div>
+    </section>
+
+    <!-- Platform Metrics Strip -->
+    <section class="metrics-band" aria-label="Platform metrics">
+      <div class="metrics-grid">
+        <div class="metric-cell">
+          <div class="metric-val">$48.9M</div>
+          <div class="metric-lbl">Total platform order volume</div>
+        </div>
+        <div class="metric-cell">
+          <div class="metric-val">1,482</div>
+          <div class="metric-lbl">Active merchant storefronts</div>
+        </div>
+        <div class="metric-cell">
+          <div class="metric-val">99.99%</div>
+          <div class="metric-lbl">Multi-tenant availability</div>
+        </div>
+        <div class="metric-cell">
+          <div class="metric-val">&lt;200ms</div>
+          <div class="metric-lbl">Global storefront response</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Core Features -->
+    <section class="band" id="features">
+      <div class="wrap">
+        <div class="section-head">
           <div>
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
-              <span class="badge-tag">EMAIL</span>
-              <span style="font-size: 24px;">✉️</span>
+            <div class="eyebrow"><span class="eyebrow-dot"></span> Platform capabilities</div>
+            <h2 class="section-title">Everything you need to run multi-store commerce</h2>
+          </div>
+          <p class="section-sub">
+            Built from the ground up for modern merchants, multi-brand operators, and developer teams shipping fast storefronts.
+          </p>
+        </div>
+
+        <div class="grid-3">
+          <article class="arch-card">
+            <div>
+              <div class="card-top"><span>Dashboard</span><span class="card-num">01</span></div>
+              <h3>Centralized Store Dashboard</h3>
+              <p>Manage multiple stores, inspect live revenue KPIs, track registered buyers, and monitor average order values in each store's native currency.</p>
             </div>
-            <h3 class="feature-card-title">Mailgun</h3>
-            <p class="feature-card-desc">
-              High-deliverability transactional emails for order receipts, shipping alerts, and marketing newsletters with domain reputation protection.
-            </p>
-          </div>
-          <div style="margin-top: 20px; padding-top: 12px; border-top: 1px solid var(--border);">
-            <span style="font-family: var(--font-mono); font-size: 11px; color: var(--accent);">● 1-CLICK CONNECTION</span>
-          </div>
-        </div>
+            <div class="card-meta"><span>Multi-store workspace</span><span class="pill-tag">Real-time KPIs</span></div>
+          </article>
 
-        <!-- App 2: Custom Mailbox SMTP -->
-        <div class="card-brutal">
-          <div>
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
-              <span class="badge-tag">EMAIL</span>
-              <span style="font-size: 24px;">📬</span>
+          <article class="arch-card">
+            <div>
+              <div class="card-top"><span>Catalog</span><span class="card-num">02</span></div>
+              <h3>Multi-SKU Variant Studio</h3>
+              <p>Configure size, color, and material matrices effortlessly. Set selling prices, compare-at MRP, private unit costs, and automated stock thresholds.</p>
             </div>
-            <h3 class="feature-card-title">Custom Business Mailbox</h3>
-            <p class="feature-card-desc">
-              Send customer emails from your own domain using Google Workspace, Zoho Mail, Outlook 365, or cPanel SMTP.
-            </p>
-          </div>
-          <div style="margin-top: 20px; padding-top: 12px; border-top: 1px solid var(--border);">
-            <span style="font-family: var(--font-mono); font-size: 11px; color: var(--accent);">● SMTP SECURE</span>
-          </div>
-        </div>
+            <div class="card-meta"><span>Variant inventory</span><span class="pill-tag">Automated SKUs</span></div>
+          </article>
 
-        <!-- App 3: Wati WhatsApp -->
-        <div class="card-brutal">
-          <div>
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
-              <span class="badge-tag">WHATSAPP</span>
-              <span style="font-size: 24px;">💬</span>
+          <article class="arch-card">
+            <div>
+              <div class="card-top"><span>Storefronts</span><span class="card-num">03</span></div>
+              <h3>Curated Theme Presets</h3>
+              <p>Switch between responsive storefront presets including Nova Tech, Luxe Atelier, and Mincom Living with visual mega menus and live preview.</p>
             </div>
-            <h3 class="feature-card-title">Wati WhatsApp Gateway</h3>
-            <p class="feature-card-desc">
-              Official WhatsApp Business gateway for live customer messaging, automated order dispatches, and broadcast notifications.
-            </p>
-          </div>
-          <div style="margin-top: 20px; padding-top: 12px; border-top: 1px solid var(--border);">
-            <span style="font-family: var(--font-mono); font-size: 11px; color: var(--accent);">● TEMPLATE SYNC</span>
-          </div>
-        </div>
+            <div class="card-meta"><span>Next.js templates</span><span class="pill-tag">No-code editor</span></div>
+          </article>
 
-        <!-- App 4: Meta WhatsApp Cloud -->
-        <div class="card-brutal">
-          <div>
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
-              <span class="badge-tag">WHATSAPP</span>
-              <span style="font-size: 24px;">📱</span>
+          <article class="arch-card">
+            <div>
+              <div class="card-top"><span>Fulfillment</span><span class="card-num">04</span></div>
+              <h3>Order &amp; Courier Pipeline</h3>
+              <p>Process orders across Pending, Processing, Shipped, and Delivered states. Print packing slips, assign couriers, and issue instant refunds.</p>
             </div>
-            <h3 class="feature-card-title">Meta WhatsApp Cloud</h3>
-            <p class="feature-card-desc">
-              Direct connection to Meta's official Cloud API. Send order alerts and OTPs directly via your verified WhatsApp Business Account.
-            </p>
-          </div>
-          <div style="margin-top: 20px; padding-top: 12px; border-top: 1px solid var(--border);">
-            <span style="font-family: var(--font-mono); font-size: 11px; color: var(--accent);">● DIRECT META API</span>
-          </div>
-        </div>
+            <div class="card-meta"><span>End-to-end workflow</span><span class="pill-tag">Manifest ready</span></div>
+          </article>
 
-        <!-- App 5: Shiprocket -->
-        <div class="card-brutal">
-          <div>
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
-              <span class="badge-tag">SHIPPING</span>
-              <span style="font-size: 24px;">🚚</span>
+          <article class="arch-card">
+            <div>
+              <div class="card-top"><span>Promotions</span><span class="card-num">05</span></div>
+              <h3>Discounts &amp; Cart Evaluator</h3>
+              <p>Launch percentage promos, fixed vouchers, free shipping thresholds, and coupon codes — and verify every rule in the live cart simulator.</p>
             </div>
-            <h3 class="feature-card-title">Shiprocket Logistics</h3>
-            <p class="feature-card-desc">
-              Automate courier assignment, generate shipping labels, and provide real-time tracking links across 25+ delivery partners.
-            </p>
-          </div>
-          <div style="margin-top: 20px; padding-top: 12px; border-top: 1px solid var(--border);">
-            <span style="font-family: var(--font-mono); font-size: 11px; color: var(--accent);">● AUTO MANIFEST</span>
-          </div>
-        </div>
+            <div class="card-meta"><span>Promotion engine</span><span class="pill-tag">Cart simulator</span></div>
+          </article>
 
-        <!-- App 6: Twilio SMS -->
-        <div class="card-brutal">
-          <div>
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
-              <span class="badge-tag">SMS</span>
-              <span style="font-size: 24px;">📲</span>
+          <article class="arch-card">
+            <div>
+              <div class="card-top"><span>Messaging</span><span class="card-num">06</span></div>
+              <h3>Automated Customer Alerts</h3>
+              <p>Dispatch order confirmations, tracking links, and refund receipts automatically across WhatsApp, Email, and SMS with full delivery audit logs.</p>
             </div>
-            <h3 class="feature-card-title">Twilio SMS Gateway</h3>
-            <p class="feature-card-desc">
-              Reliable SMS delivery alerts, OTP verification codes, and abandoned cart recovery reminders with global coverage.
-            </p>
-          </div>
-          <div style="margin-top: 20px; padding-top: 12px; border-top: 1px solid var(--border);">
-            <span style="font-family: var(--font-mono); font-size: 11px; color: var(--accent);">● GLOBAL SMS</span>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Storefront Themes Showcase Section -->
-  <section class="section-wrapper" id="themes">
-    <div class="container">
-      <div class="section-head">
-        <span class="badge-tag">STOREFRONT THEMES</span>
-        <h2 class="section-title">PRE-BUILT THEMES TAILORED FOR HIGH CONVERSION</h2>
-        <p class="section-subtitle">
-          Instantly apply curated storefront templates with matching typography, color schemes, and visual mega menus.
-        </p>
-      </div>
-
-      <div class="features-grid">
-        <!-- Theme Card 1 -->
-        <div class="card-brutal">
-          <div>
-            <span class="badge-tag">ELECTRONICS & GADGETS</span>
-            <h3 class="feature-card-title">Nova Tech</h3>
-            <p class="feature-card-desc">
-              Clean modern storefront layout with high-contrast accents, dynamic visual mega menus, and sticky cart sidebars.
-            </p>
-          </div>
-          <div style="margin-top: 28px; display: flex; gap: 8px;">
-            <span style="display: inline-block; width: 24px; height: 24px; background: #2563eb; border: 1px solid #fff;"></span>
-            <span style="display: inline-block; width: 24px; height: 24px; background: #0f172a; border: 1px solid #fff;"></span>
-            <span style="display: inline-block; width: 24px; height: 24px; background: #f1f5f9; border: 1px solid #fff;"></span>
-          </div>
+            <div class="card-meta"><span>Universal dispatcher</span><span class="pill-tag">Delivery logs</span></div>
+          </article>
         </div>
 
-        <!-- Theme Card 2 -->
-        <div class="card-brutal">
-          <div>
-            <span class="badge-tag">FASHION & LUXURY</span>
-            <h3 class="feature-card-title">Luxe Atelier</h3>
-            <p class="feature-card-desc">
-              Sophisticated editorial design tailored for high-end apparel, designer drops, and luxury jewelry retailers.
-            </p>
+        <!-- Live Store Console Preview -->
+        <div class="console-card">
+          <div class="console-bar">
+            <div class="console-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+            <span>admin.omnistore.com/dashboard</span>
+            <span class="console-live"><i></i> Live session</span>
           </div>
-          <div style="margin-top: 28px; display: flex; gap: 8px;">
-            <span style="display: inline-block; width: 24px; height: 24px; background: #c5a880; border: 1px solid #fff;"></span>
-            <span style="display: inline-block; width: 24px; height: 24px; background: #1c1917; border: 1px solid #fff;"></span>
-            <span style="display: inline-block; width: 24px; height: 24px; background: #fefce8; border: 1px solid #fff;"></span>
-          </div>
-        </div>
-
-        <!-- Theme Card 3 -->
-        <div class="card-brutal">
-          <div>
-            <span class="badge-tag">FURNITURE & LIVING</span>
-            <h3 class="feature-card-title">Mincom Living</h3>
-            <p class="feature-card-desc">
-              Warm Scandinavian modern aesthetic with clean product grids, curated collection highlights, and generous whitespace.
-            </p>
-          </div>
-          <div style="margin-top: 28px; display: flex; gap: 8px;">
-            <span style="display: inline-block; width: 24px; height: 24px; background: #10b981; border: 1px solid #fff;"></span>
-            <span style="display: inline-block; width: 24px; height: 24px; background: #09090b; border: 1px solid #fff;"></span>
-            <span style="display: inline-block; width: 24px; height: 24px; background: #e2e8f0; border: 1px solid #fff;"></span>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Pricing Section -->
-  <section class="section-wrapper" id="pricing">
-    <div class="container">
-      <div class="section-head" style="text-align: center; max-width: 800px; margin: 0 auto 48px auto;">
-        <span class="badge-tag">TRANSPARENT PRICING</span>
-        <h2 class="section-title">SIMPLE, PREDICTABLE PLANS FOR EVERY STAGE</h2>
-        <p class="section-subtitle" style="margin: 0 auto;">
-          Choose the ideal subscription tier for single storefronts or multi-store operations.
-        </p>
-
-        <!-- Billing Period Switcher -->
-        <div class="billing-switcher" style="margin-top: 32px;">
-          <button type="button" class="switcher-btn active" data-period="monthly">Monthly</button>
-          <button type="button" class="switcher-btn" data-period="annual">Annual (Save 40%)</button>
-          <button type="button" class="switcher-btn" data-period="lifetime">Lifetime License</button>
-        </div>
-      </div>
-
-      <div class="pricing-grid">
-        <!-- Tier 1: Free Starter -->
-        <div class="card-brutal pricing-card">
-          <div>
-            <span class="badge-tag">STARTER</span>
-            <h3 style="font-family: var(--font-display); font-size: 1.75rem; font-weight: 800; text-transform: uppercase;">Free Store</h3>
-            <div class="price-num" id="price-free">$0</div>
-            <p style="font-size: 13px; color: var(--muted-fg);" id="price-free-sub">Free forever for personal stores</p>
-
-            <ul class="pricing-feature-list">
-              <li><span class="check-icon">✓</span> 1 Active Online Storefront</li>
-              <li><span class="check-icon">✓</span> Up to 50 Products & Variants</li>
-              <li><span class="check-icon">✓</span> Responsive Default Theme</li>
-              <li><span class="check-icon">✓</span> Order Management & Invoices</li>
-            </ul>
-          </div>
-          <a href="http://localhost:3000" class="btn-secondary" style="width: 100%;">
-            Start Free
-          </a>
-        </div>
-
-        <!-- Tier 2: Pro Merchant (Featured) -->
-        <div class="card-brutal pricing-card featured">
-          <div>
-            <div style="display: flex; justify-content: space-between; align-items: center;">
-              <span class="badge-tag badge-accent">RECOMMENDED</span>
-              <span style="font-family: var(--font-mono); font-size: 11px; color: var(--accent); font-weight: 700;">MOST POPULAR</span>
+          <div class="console-body">
+            <div class="console-side">
+              <div class="console-nav active">Overview &amp; Revenue</div>
+              <div class="console-nav">Products &amp; Multi-SKU</div>
+              <div class="console-nav">Orders &amp; Fulfillment</div>
+              <div class="console-nav">Discounts &amp; Vouchers</div>
+              <div class="console-nav">Apps Marketplace</div>
             </div>
-            <h3 style="font-family: var(--font-display); font-size: 1.75rem; font-weight: 800; text-transform: uppercase;">Pro Merchant</h3>
-            <div class="price-num" id="price-pro" style="color: var(--accent);">$29</div>
-            <p style="font-size: 13px; color: var(--muted-fg);" id="price-pro-sub">Billed monthly • Cancel anytime</p>
-
-            <ul class="pricing-feature-list">
-              <li><span class="check-icon">✓</span> Up to 5 Multi-Tenant Stores</li>
-              <li><span class="check-icon">✓</span> Unlimited Products & Multi-SKU</li>
-              <li><span class="check-icon">✓</span> Full Storefront Theme Suite</li>
-              <li><span class="check-icon">✓</span> WhatsApp & Email Integrations</li>
-              <li><span class="check-icon">✓</span> Real-Time Sales & Revenue KPIs</li>
-            </ul>
+            <div class="console-main">
+              <div class="console-kpis">
+                <div class="console-kpi">
+                  <div class="console-kpi-lbl">Total Sales Revenue</div>
+                  <div class="console-kpi-val" id="live-sales-ticker" style="color:#8fe6f4">$48,920.00</div>
+                </div>
+                <div class="console-kpi">
+                  <div class="console-kpi-lbl">Active Orders</div>
+                  <div class="console-kpi-val">1,482</div>
+                </div>
+                <div class="console-kpi">
+                  <div class="console-kpi-lbl">Platform Health</div>
+                  <div class="console-kpi-val" style="color:#2fe0d0">100%</div>
+                </div>
+              </div>
+              <div class="console-feed">
+                <div class="console-feed-head">
+                  <span>Live Store Activity Feed</span>
+                  <span style="color:#2fe0d0">● Streaming</span>
+                </div>
+                <div id="live-feed-list">
+                  <div class="feed-row">
+                    <div>
+                      <div>Nova Smart Speaker Pro</div>
+                      <div class="feed-sub">nova-tech • Michael S. (Paid)</div>
+                    </div>
+                    <div class="feed-amt">+$189.00</div>
+                  </div>
+                  <div class="feed-row">
+                    <div>
+                      <div>Minimalist Leather Tote</div>
+                      <div class="feed-sub">luxe-atelier • Elena V. (Paid)</div>
+                    </div>
+                    <div class="feed-amt">+$240.00</div>
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
-          <a href="http://localhost:3000" class="btn-primary" style="width: 100%;">
-            Launch Pro Merchant →
-          </a>
         </div>
+      </div>
+    </section>
 
-        <!-- Tier 3: Enterprise -->
-        <div class="card-brutal pricing-card">
+    <!-- Apps & Integrations Marketplace -->
+    <section class="band navy" id="integrations">
+      <div class="wrap">
+        <div class="section-head">
           <div>
-            <span class="badge-tag">ENTERPRISE</span>
-            <h3 style="font-family: var(--font-display); font-size: 1.75rem; font-weight: 800; text-transform: uppercase;">Unlimited</h3>
-            <div class="price-num" id="price-team">$199</div>
-            <p style="font-size: 13px; color: var(--muted-fg);" id="price-team-sub">Billed monthly for unlimited stores</p>
-
-            <ul class="pricing-feature-list">
-              <li><span class="check-icon">✓</span> Unlimited Online Stores</li>
-              <li><span class="check-icon">✓</span> Custom Domain Routing & SSL</li>
-              <li><span class="check-icon">✓</span> Full Headless REST API & MCP Tools</li>
-              <li><span class="check-icon">✓</span> Automated Shipping & Manifests</li>
-              <li><span class="check-icon">✓</span> Dedicated Priority Support</li>
-            </ul>
+            <div class="eyebrow"><span class="eyebrow-dot"></span> Apps &amp; integrations</div>
+            <h2 class="section-title">Connect messaging, email, and logistics in seconds</h2>
           </div>
-          <a href="http://localhost:3000" class="btn-secondary" style="width: 100%;">
-            Deploy Unlimited →
-          </a>
+          <p class="section-sub">
+            Install, configure, and test external providers per store directly from the Apps Marketplace — or automate everything via MCP tools.
+          </p>
+        </div>
+
+        <div class="grid-3">
+          <article class="arch-card">
+            <div>
+              <div class="card-top"><span>Email</span><span class="card-num">Mailgun</span></div>
+              <h3>Mailgun Deliverability</h3>
+              <p>High-deliverability transactional emails for order receipts, shipping alerts, and campaigns across US and EU regions.</p>
+            </div>
+            <div class="card-meta"><span>Primary email driver</span><span class="pill-tag">1-click test</span></div>
+          </article>
+
+          <article class="arch-card">
+            <div>
+              <div class="card-top"><span>Email</span><span class="card-num">SMTP</span></div>
+              <h3>Custom Business Mailbox</h3>
+              <p>Send customer notifications from your own domain via Google Workspace, Zoho Mail, Outlook 365, or cPanel SMTP.</p>
+            </div>
+            <div class="card-meta"><span>TLS / SSL verified</span><span class="pill-tag">Custom sender</span></div>
+          </article>
+
+          <article class="arch-card">
+            <div>
+              <div class="card-top"><span>WhatsApp</span><span class="card-num">Wati</span></div>
+              <h3>Wati WhatsApp Gateway</h3>
+              <p>Official WhatsApp Business API gateway with live customer chat, template syncing, and automated order dispatches.</p>
+            </div>
+            <div class="card-meta"><span>Template triggers</span><span class="pill-tag">Live sync</span></div>
+          </article>
+
+          <article class="arch-card">
+            <div>
+              <div class="card-top"><span>WhatsApp</span><span class="card-num">Meta</span></div>
+              <h3>Meta WhatsApp Cloud</h3>
+              <p>Direct connection to Meta's official Cloud API to send verified order alerts and OTPs from your WABA account.</p>
+            </div>
+            <div class="card-meta"><span>Direct Cloud API</span><span class="pill-tag">Zero middleman</span></div>
+          </article>
+
+          <article class="arch-card">
+            <div>
+              <div class="card-top"><span>Shipping</span><span class="card-num">Logistics</span></div>
+              <h3>Shiprocket Fulfillment</h3>
+              <p>Automate courier assignment, generate manifests and shipping labels, and stream live tracking across 25+ carriers.</p>
+            </div>
+            <div class="card-meta"><span>25+ couriers</span><span class="pill-tag">Auto manifest</span></div>
+          </article>
+
+          <article class="arch-card">
+            <div>
+              <div class="card-top"><span>SMS</span><span class="card-num">Twilio</span></div>
+              <h3>Twilio SMS Gateway</h3>
+              <p>Global SMS delivery alerts, OTP verification codes, and abandoned cart recovery nudges with real-time delivery status.</p>
+            </div>
+            <div class="card-meta"><span>Global SMS</span><span class="pill-tag">OTP ready</span></div>
+          </article>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- FAQ Section -->
-  <section class="section-wrapper" id="faq">
-    <div class="container">
-      <div class="section-head" style="text-align: center; max-width: 800px; margin: 0 auto 48px auto;">
-        <span class="badge-tag">FREQUENTLY ASKED QUESTIONS</span>
-        <h2 class="section-title">EVERYTHING YOU NEED TO KNOW</h2>
-        <p class="section-subtitle" style="margin: 0 auto;">
-          Quick answers about managing stores, themes, integrations, and domains.
-        </p>
+    <!-- Storefront Themes -->
+    <section class="band" id="themes">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow"><span class="eyebrow-dot"></span> Storefront themes</div>
+            <h2 class="section-title">Pre-built storefronts crafted for conversion</h2>
+          </div>
+          <p class="section-sub">
+            Apply curated Next.js storefront presets with cohesive typography, visual mega menus, and responsive mobile layouts.
+          </p>
+        </div>
+
+        <div class="grid-3">
+          <article class="arch-card">
+            <div>
+              <div class="card-top"><span>Electronics &amp; Tech</span><span class="card-num">Preset 01</span></div>
+              <h3>Nova Tech</h3>
+              <p>Clean modern storefront layout with high-contrast accents, structured category menus, and a frictionless slide-over cart.</p>
+            </div>
+            <div class="card-meta">
+              <div class="swatches" aria-label="Nova Tech palette">
+                <span class="swatch" style="background:#2563eb"></span>
+                <span class="swatch" style="background:#0f172a"></span>
+                <span class="swatch" style="background:#f1f5f9"></span>
+              </div>
+              <span class="pill-tag">Live preview</span>
+            </div>
+          </article>
+
+          <article class="arch-card">
+            <div>
+              <div class="card-top"><span>Fashion &amp; Luxury</span><span class="card-num">Preset 02</span></div>
+              <h3>Luxe Atelier</h3>
+              <p>Editorial storefront layout tailored for apparel drops, fine jewelry, and curated seasonal lookbooks.</p>
+            </div>
+            <div class="card-meta">
+              <div class="swatches" aria-label="Luxe Atelier palette">
+                <span class="swatch" style="background:#c5a880"></span>
+                <span class="swatch" style="background:#1c1917"></span>
+                <span class="swatch" style="background:#fefce8"></span>
+              </div>
+              <span class="pill-tag">Live preview</span>
+            </div>
+          </article>
+
+          <article class="arch-card">
+            <div>
+              <div class="card-top"><span>Home &amp; Living</span><span class="card-num">Preset 03</span></div>
+              <h3>Mincom Living</h3>
+              <p>Warm Scandinavian aesthetic featuring generous whitespace, crisp product grids, and effortless collection filtering.</p>
+            </div>
+            <div class="card-meta">
+              <div class="swatches" aria-label="Mincom Living palette">
+                <span class="swatch" style="background:#10b981"></span>
+                <span class="swatch" style="background:#0b1d3a"></span>
+                <span class="swatch" style="background:#e2e8f0"></span>
+              </div>
+              <span class="pill-tag">Live preview</span>
+            </div>
+          </article>
+        </div>
       </div>
+    </section>
 
-      <div class="faq-list">
-        <div class="faq-item">
-          <div class="faq-question">
-            <span>How fast can I launch my online store?</span>
-            <span class="faq-icon">+</span>
+    <!-- Pricing -->
+    <section class="band soft" id="pricing">
+      <div class="wrap">
+        <div class="section-head" style="border-bottom:none; margin-bottom:24px; padding-bottom:0;">
+          <div>
+            <div class="eyebrow"><span class="eyebrow-dot"></span> Transparent pricing</div>
+            <h2 class="section-title">Predictable plans for every growth stage</h2>
           </div>
-          <div class="faq-answer">
-            You can launch in under 2 minutes. Sign up, pick your preferred storefront theme, upload your first product with drag & drop media, and your store is immediately live and ready to take orders.
+          <p class="section-sub">
+            Start with a single storefront for free, or scale across unlimited multi-tenant brands with headless API and MCP support.
+          </p>
+        </div>
+
+        <div class="pricing-controls">
+          <div class="switcher" role="tablist" aria-label="Billing interval">
+            <button type="button" class="switcher-btn active" data-period="monthly">Monthly</button>
+            <button type="button" class="switcher-btn" data-period="annual">Annual (Save 40%)</button>
+            <button type="button" class="switcher-btn" data-period="lifetime">Lifetime License</button>
           </div>
         </div>
 
-        <div class="faq-item">
-          <div class="faq-question">
-            <span>Can I customize the storefront design and layout?</span>
-            <span class="faq-icon">+</span>
+        <div class="pricing-grid">
+          <div class="price-card">
+            <div>
+              <div class="pill-tag">Starter</div>
+              <h3 style="margin-top:16px; font-size:20px; font-weight:500;">Free Store</h3>
+              <div class="price-num" id="price-free">$0</div>
+              <p class="price-sub" id="price-free-sub">Free forever for personal stores</p>
+              <ul class="price-list">
+                <li><span class="check-dot"></span>1 active online storefront</li>
+                <li><span class="check-dot"></span>Up to 50 products &amp; variants</li>
+                <li><span class="check-dot"></span>Responsive default theme</li>
+                <li><span class="check-dot"></span>Order management &amp; invoices</li>
+              </ul>
+            </div>
+            <a href="http://localhost:3000" class="btn outline">Start free</a>
           </div>
-          <div class="faq-answer">
-            Yes. OmniStore provides customizable themes (Nova, Luxe, Mincom, Funo), visual mega menus, banner customizers, and customizable color palettes — all editable directly inside the CMS without touching code.
-          </div>
-        </div>
 
-        <div class="faq-item">
-          <div class="faq-question">
-            <span>Which communication channels are supported for order updates?</span>
-            <span class="faq-icon">+</span>
+          <div class="price-card featured">
+            <div>
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <span class="pill-tag" style="background:rgba(47,224,208,.14); color:#2fe0d0;">Most popular</span>
+                <span style="font-size:12px; color:#8fe6f4;">Pro</span>
+              </div>
+              <h3 style="margin-top:16px; font-size:20px; font-weight:500;">Pro Merchant</h3>
+              <div class="price-num" id="price-pro">$29</div>
+              <p class="price-sub" id="price-pro-sub">Billed monthly • Cancel anytime</p>
+              <ul class="price-list">
+                <li><span class="check-dot"></span>Up to 5 multi-tenant stores</li>
+                <li><span class="check-dot"></span>Unlimited products &amp; multi-SKU</li>
+                <li><span class="check-dot"></span>Full storefront theme suite</li>
+                <li><span class="check-dot"></span>WhatsApp &amp; Email integrations</li>
+                <li><span class="check-dot"></span>Real-time revenue &amp; order KPIs</li>
+              </ul>
+            </div>
+            <a href="http://localhost:3000" class="btn light">
+              <span>Start free store</span>
+              <span class="dot" aria-hidden="true">
+                <svg viewBox="0 0 12 12" fill="none">
+                  <path d="M4.5 2.5 8 6l-3.5 3.5" stroke="#0b1d3a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </span>
+            </a>
           </div>
-          <div class="faq-answer">
-            The Apps Marketplace supports Wati WhatsApp, Meta WhatsApp Cloud API, Mailgun, custom SMTP mailboxes (Google Workspace, Zoho, Outlook), and Twilio SMS. All order confirmations, tracking numbers, and refund receipts are dispatched automatically.
-          </div>
-        </div>
 
-        <div class="faq-item">
-          <div class="faq-question">
-            <span>Can I connect multiple stores under a single account?</span>
-            <span class="faq-icon">+</span>
-          </div>
-          <div class="faq-answer">
-            Yes! OmniStore is built on a multi-tenant engine. You can create, switch between, and govern multiple brand stores, each with its own isolated catalog, currency, orders, and custom domain, all from a single login.
+          <div class="price-card">
+            <div>
+              <div class="pill-tag">Enterprise</div>
+              <h3 style="margin-top:16px; font-size:20px; font-weight:500;">Unlimited</h3>
+              <div class="price-num" id="price-team">$199</div>
+              <p class="price-sub" id="price-team-sub">Billed monthly for fleets</p>
+              <ul class="price-list">
+                <li><span class="check-dot"></span>Unlimited online stores</li>
+                <li><span class="check-dot"></span>Custom domain routing &amp; SSL</li>
+                <li><span class="check-dot"></span>Headless REST API &amp; MCP tools</li>
+                <li><span class="check-dot"></span>Automated shipping &amp; manifests</li>
+                <li><span class="check-dot"></span>Dedicated priority support</li>
+              </ul>
+            </div>
+            <a href="http://localhost:3000" class="btn">
+              <span>Deploy unlimited</span>
+              <span class="dot" aria-hidden="true">
+                <svg viewBox="0 0 12 12" fill="none">
+                  <path d="M4.5 2.5 8 6l-3.5 3.5" stroke="#0b1d3a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </span>
+            </a>
           </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
+
+    <!-- FAQ -->
+    <section class="band" id="faq">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow"><span class="eyebrow-dot"></span> Frequently asked questions</div>
+            <h2 class="section-title">Everything you need to know</h2>
+          </div>
+          <p class="section-sub">
+            Answers on launching stores, customizing themes, connecting messaging apps, and using the headless API.
+          </p>
+        </div>
+
+        <div class="faq-list">
+          <div class="faq-item">
+            <button type="button" class="faq-q">
+              <span>How fast can I launch my online store?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-a">
+              You can launch in under 2 minutes. Sign up, pick your preferred storefront theme, add your first multi-SKU product, and your store is immediately live and ready to accept orders.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-q">
+              <span>Can I customize the storefront design and layout?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-a">
+              Yes. OmniStore includes curated themes (Nova Tech, Luxe Atelier, Mincom Living), visual mega menus, hero banners, and customizable palettes — all editable directly inside the CMS.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-q">
+              <span>Which communication channels are supported for order updates?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-a">
+              The Apps Marketplace supports Wati WhatsApp, Meta WhatsApp Cloud API, Mailgun, custom SMTP mailboxes (Google Workspace, Zoho, Outlook), Shiprocket, and Twilio SMS with automated event triggers.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-q">
+              <span>Can I connect multiple stores under a single account?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-a">
+              Yes. OmniStore is built on a multi-tenant engine so you can create, switch between, and govern multiple brand stores — each with isolated catalogs, currencies, orders, and domains.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
 
   <!-- Footer -->
-  <footer class="footer-section">
-    <div class="container">
-      <div class="footer-grid">
-        <div>
-          <a href="#" class="brand-logo" style="margin-bottom: 20px;">
-            <div class="brand-icon-box">OS</div>
-            <span class="brand-text">OmniStore <span style="color: var(--accent);">CMS</span></span>
-          </a>
-          <p style="font-size: 14px; color: var(--muted-fg); max-width: 320px; line-height: 1.6; margin-bottom: 24px;">
-            The modern, multi-tenant e-commerce platform for fast-growing brands and online retailers.
-          </p>
-          <div style="display: flex; gap: 8px;">
-            <span class="badge-tag badge-accent" style="margin-bottom: 0;">SYSTEM HEALTH: 100% OPERATIONAL</span>
-          </div>
-        </div>
-
-        <div>
-          <h5 class="footer-col-title">Platform</h5>
-          <ul class="footer-links">
-            <li><a href="#features">Features</a></li>
-            <li><a href="#themes">Storefront Themes</a></li>
-            <li><a href="#integrations">Apps Marketplace</a></li>
-            <li><a href="#pricing">Pricing Plans</a></li>
-          </ul>
-        </div>
-
-        <div>
-          <h5 class="footer-col-title">Integrations</h5>
-          <ul class="footer-links">
-            <li><a href="#integrations">WhatsApp Business (Wati & Meta)</a></li>
-            <li><a href="#integrations">Mailgun & Custom SMTP</a></li>
-            <li><a href="#integrations">Shiprocket Logistics</a></li>
-            <li><a href="#integrations">Twilio SMS Alerts</a></li>
-          </ul>
-        </div>
-
-        <div>
-          <h5 class="footer-col-title">Developers</h5>
-          <ul class="footer-links">
-            <li><a href="docs.html">Developer API Docs</a></li>
-            <li><a href="developer-guide.html">Integration Guide</a></li>
-            <li><a href="mcp-server.html">MCP Server Tools</a></li>
-            <li><a href="http://localhost:3000">Merchant Dashboard</a></li>
-          </ul>
-        </div>
+  <footer class="footer">
+    <div class="footer-grid">
+      <div>
+        <a href="#" class="brand" style="color:#fff">
+          <svg width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true">
+            <circle cx="11" cy="11" r="11" fill="#5b7cf0" />
+            <path d="M4 9.5c2.3-1.6 4.7-1.6 7 0s4.7 1.6 7 0" stroke="#fff" stroke-width="1.8" stroke-linecap="round" />
+            <path d="M4 13.5c2.3-1.6 4.7-1.6 7 0s4.7 1.6 7 0" stroke="#fff" stroke-width="1.8" stroke-linecap="round" />
+          </svg>
+          <span>OmniStore</span>
+        </a>
+        <p class="footer-desc">
+          The modern multi-tenant e-commerce CMS and commerce engine for fast-growing brands and developer teams.
+        </p>
+        <div class="status-pill"><i></i> All systems operational</div>
       </div>
 
-      <div class="footer-bottom">
-        <span>© 2026 OMNISTORE CMS PLATFORM. ALL RIGHTS RESERVED.</span>
-        <span>MODERN MULTI-TENANT COMMERCE</span>
+      <div>
+        <h5>Platform</h5>
+        <ul>
+          <li><a href="#features">Features</a></li>
+          <li><a href="#themes">Storefront Themes</a></li>
+          <li><a href="#integrations">Apps Marketplace</a></li>
+          <li><a href="#pricing">Pricing Plans</a></li>
+        </ul>
       </div>
+
+      <div>
+        <h5>Integrations</h5>
+        <ul>
+          <li><a href="#integrations">WhatsApp (Wati &amp; Meta)</a></li>
+          <li><a href="#integrations">Mailgun &amp; Custom SMTP</a></li>
+          <li><a href="#integrations">Shiprocket Logistics</a></li>
+          <li><a href="#integrations">Twilio SMS Alerts</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h5>Developers</h5>
+        <ul>
+          <li><a href="docs.html">Developer API Docs</a></li>
+          <li><a href="developer-guide.html">Integration Guide</a></li>
+          <li><a href="mcp-server.html">MCP Server Tools</a></li>
+          <li><a href="http://localhost:3000">Merchant Dashboard</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© 2026 OmniStore CMS Platform. All rights reserved.</span>
+      <span>Modern multi-tenant commerce</span>
     </div>
   </footer>
 
