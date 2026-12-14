@@ -1,9 +1,8 @@
+/* Hallmark · v2.0.0 · target: homepage · mode: redesign · depth: full · genre: editorial · theme: brand (carbon #09090B, acid yellow #DFE104, Space Grotesk + Inter) */
+/* Critique: Preserves the brutalist acid-yellow kinetic design system while moving all color literals into :root, removing uppercase tracked labels, fixing overflow-x: clip/100vw, adding focus-visible and marquee pause states. */
+
 @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@400;500;600;700;800&family=Roboto+Mono:wght@400;500;700&display=swap');
 
-/* ==========================================================================
-   KINETIC TYPOGRAPHY DESIGN SYSTEM TOKENS
-   High-energy brutalism • Poster scale • Acid yellow accent • Infinite motion
-   ========================================================================== */
 :root {
   /* Core Color Architecture */
   --bg: #09090B;
@@ -11,9 +10,40 @@
   --muted: #27272A;
   --muted-fg: #A1A1AA;
   --accent: #DFE104;
-  --accent-fg: #000000;
+  --accent-hover: #F5F812;
+  --accent-fg: #09090B;
   --border: #3F3F46;
   --border-subtle: #27272A;
+  --surface-deep: #0C0C0E;
+  --surface-elevated: #111114;
+  --surface-ink: #0B0B0D;
+  --white-ink: #FCFCFD;
+  --focus-ring: 0 0 0 3px rgba(223, 225, 4, 0.35);
+  --border-dark-hover: rgba(9, 9, 11, 0.4);
+  --ink-muted-hover: rgba(9, 9, 11, 0.28);
+  --table-row-hover: rgba(250, 250, 250, 0.03);
+  --pill-scope-bg: rgba(223, 225, 4, 0.1);
+  --dot-border: rgba(9, 9, 11, 0.5);
+  --dot-red: #EF4444;
+  --dot-green: #22C55E;
+  --code-str: #4ADE80;
+  --code-num: #FACC15;
+  --code-prop: #38BDF8;
+  --code-comment: #71717A;
+  --method-get-bg: #0369A1;
+  --method-patch-bg: #EAB308;
+  --method-delete-bg: #B91C1C;
+  --status-200-bg: rgba(34, 197, 94, 0.2);
+  --status-200-fg: #4ADE80;
+  --status-200-border: #22C55E;
+  --status-400-bg: rgba(245, 158, 11, 0.2);
+  --status-400-fg: #FBBF24;
+  --status-400-border: #F59E0B;
+  --status-404-bg: rgba(239, 68, 68, 0.2);
+  --status-404-fg: #F87171;
+  --status-404-border: #EF4444;
+  --status-500-bg: rgba(239, 68, 68, 0.3);
+  --status-500-fg: #FCA5A5;
 
   /* Typography Families */
   --font-display: 'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
@@ -71,6 +101,7 @@ html {
   background-color: var(--bg);
   color: var(--fg);
   font-family: var(--font-sans);
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -80,16 +111,21 @@ body {
   color: var(--fg);
   font-size: var(--text-body);
   line-height: 1.5;
-  overflow-x: hidden;
+  overflow-x: clip;
   position: relative;
   min-height: 100vh;
+}
+
+:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
 }
 
 /* Noise Texture Overlay */
 .noise-overlay {
   position: fixed;
   inset: 0;
-  width: 100vw;
+  width: 100%;
   height: 100vh;
   pointer-events: none;
   z-index: 9999;
@@ -167,12 +203,9 @@ body {
 .card-title,
 .nav-title,
 .btn-text,
-.stat-num,
-.badge-tag,
-.tab-btn {
+.stat-num {
   font-family: var(--font-display);
-  text-transform: uppercase;
-  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
   font-weight: 700;
 }
 
@@ -181,6 +214,7 @@ body {
   line-height: 0.85;
   font-weight: 800;
   letter-spacing: -0.05em;
+  text-wrap: balance;
   color: var(--fg);
   margin-bottom: 24px;
 }
@@ -194,7 +228,8 @@ body {
   font-size: var(--text-section);
   line-height: 0.92;
   font-weight: 800;
-  margin-bottom: 18px;
+  text-wrap: balance;
+  margin-bottom: 16px;
 }
 
 .section-subtitle {
@@ -209,10 +244,10 @@ body {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 6px 14px;
-  font-size: 11px;
-  font-weight: 800;
-  letter-spacing: 0.08em;
+  padding: 8px 16px;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 700;
   background: var(--muted);
   color: var(--accent);
   border: 1px solid var(--border);
@@ -226,11 +261,9 @@ body {
 }
 
 .reassurance-caption {
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: 12px;
   color: var(--muted-fg);
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
 }
 
 /* ==========================================================================
@@ -266,8 +299,8 @@ body {
 }
 .btn-primary:hover {
   transform: scale(1.04);
-  background: #f5f812;
-  color: #000;
+  background: var(--accent-hover);
+  color: var(--accent-fg);
 }
 .btn-primary:active {
   transform: scale(0.96);
@@ -309,6 +342,7 @@ body {
 .theme-card,
 .pricing-card {
   background: var(--bg);
+  color: var(--fg);
   border: 2px solid var(--border);
   padding: var(--card-padding);
   position: relative;
@@ -318,7 +352,7 @@ body {
   justify-content: space-between;
 }
 
-/* Hover Hard Color Inversion: flood with acid yellow (#DFE104), invert text to pure black (#000000) */
+/* Hover Hard Color Inversion: flood with acid yellow, invert text to ink */
 .card-brutal:hover,
 .sticky-card:hover,
 .feature-card:hover,
@@ -333,17 +367,18 @@ body {
 .feature-card:hover *,
 .pricing-card:hover * {
   color: var(--accent-fg) !important;
-  border-color: rgba(0, 0, 0, 0.4) !important;
+  border-color: var(--border-dark-hover) !important;
 }
 
 .card-brutal:hover .card-num,
 .feature-card:hover .card-num {
-  color: rgba(0, 0, 0, 0.25) !important;
+  color: var(--ink-muted-hover) !important;
 }
 
 /* Massive Decorative Background Number */
 .card-num {
   font-family: var(--font-display);
+  font-variant-numeric: tabular-nums;
   font-size: clamp(3.5rem, 8vw, 6.5rem);
   font-weight: 800;
   line-height: 0.8;
@@ -381,8 +416,7 @@ body {
   left: 0;
   width: 100%;
   z-index: 1000;
-  background: rgba(9, 9, 11, 0.92);
-  backdrop-filter: blur(12px);
+  background: var(--bg);
   border-bottom: 2px solid var(--border);
 }
 
@@ -434,11 +468,9 @@ body {
 }
 
 .nav-links a {
-  font-family: var(--font-display);
+  font-family: var(--font-sans);
   font-size: 13px;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: -0.02em;
+  font-weight: 600;
   color: var(--muted-fg);
   text-decoration: none;
   transition: color var(--transition-color);
@@ -484,6 +516,11 @@ body {
   width: max-content;
   will-change: transform;
   animation: marquee-scroll 24s linear infinite;
+}
+
+.marquee-container:hover .marquee-track,
+.marquee-container:focus-within .marquee-track {
+  animation-play-state: paused;
 }
 
 .marquee-track.marquee-fast {
@@ -571,18 +608,16 @@ body {
 }
 
 .backed-by-label {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  font-weight: 700;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 600;
   color: var(--muted-fg);
-  text-transform: uppercase;
 }
 
 .partner-tag {
-  font-family: var(--font-display);
+  font-family: var(--font-sans);
   font-size: 13px;
-  font-weight: 800;
-  letter-spacing: 0.05em;
+  font-weight: 700;
   color: var(--fg);
   background: var(--muted);
   border: 1px solid var(--border);
@@ -591,7 +626,8 @@ body {
 
 /* Mockup Window */
 .mockup-container {
-  background: #000000;
+  background: var(--surface-ink);
+  color: var(--fg);
   border: 2px solid var(--border);
   overflow: hidden;
   margin-top: 40px;
@@ -614,23 +650,11 @@ body {
 .dot {
   width: 10px;
   height: 10px;
-  border: 1px solid rgba(0,0,0,0.5);
+  border: 1px solid var(--dot-border);
 }
-.dot-red { background: #ef4444; }
+.dot-red { background: var(--dot-red); }
 .dot-yellow { background: var(--accent); }
-.dot-green { background: #22c55e; }
-
-.mockup-url-bar {
-  font-family: var(--font-mono);
-  font-size: 12px;
-  color: var(--muted-fg);
-  background: var(--bg);
-  border: 1px solid var(--border);
-  padding: 4px 16px;
-  flex-grow: 1;
-  max-width: 480px;
-  text-align: center;
-}
+.dot-green { background: var(--dot-green); }
 
 .mockup-body {
   display: grid;
@@ -639,7 +663,7 @@ body {
 }
 
 .mockup-sidebar {
-  background: #0c0c0e;
+  background: var(--surface-deep);
   border-right: 2px solid var(--border);
   padding: 20px;
   display: flex;
@@ -648,12 +672,11 @@ body {
 }
 
 .mockup-nav-item {
-  font-family: var(--font-display);
+  font-family: var(--font-sans);
   font-size: 12px;
-  font-weight: 700;
-  text-transform: uppercase;
+  font-weight: 600;
   color: var(--muted-fg);
-  padding: 10px 14px;
+  padding: 8px 16px;
   border: 1px solid transparent;
   cursor: pointer;
 }
@@ -678,7 +701,8 @@ body {
 .stats-section {
   padding: 60px 0;
   border-bottom: 2px solid var(--border);
-  background: #0c0c0e;
+  background: var(--surface-deep);
+  color: var(--fg);
 }
 
 .stats-grid {
@@ -699,6 +723,7 @@ body {
 }
 
 .stat-num {
+  font-variant-numeric: tabular-nums;
   font-size: clamp(2.5rem, 5vw, 4rem);
   font-weight: 800;
   color: var(--accent);
@@ -706,11 +731,9 @@ body {
 }
 
 .stat-label {
-  font-family: var(--font-display);
+  font-family: var(--font-sans);
   font-size: 13px;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.02em;
+  font-weight: 600;
   color: var(--muted-fg);
 }
 
@@ -731,12 +754,14 @@ body {
   grid-template-columns: 1fr 1fr;
   gap: 2px;
   background: var(--border);
+  color: var(--fg);
   border: 2px solid var(--border);
   margin-bottom: 40px;
 }
 
 .arch-col {
   background: var(--bg);
+  color: var(--fg);
   padding: 36px;
   display: flex;
   flex-direction: column;
@@ -744,11 +769,10 @@ body {
 }
 
 .arch-badge {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  font-weight: 700;
-  text-transform: uppercase;
-  padding: 4px 10px;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 4px 12px;
   background: var(--muted);
   color: var(--accent);
   border: 1px solid var(--border);
@@ -757,7 +781,7 @@ body {
 }
 
 .terminal-box {
-  background: #000000;
+  background: var(--surface-ink);
   border: 2px solid var(--border);
   padding: 24px;
   font-family: var(--font-mono);
@@ -767,13 +791,14 @@ body {
 }
 
 .code-keyword { color: var(--accent); font-weight: 700; }
-.code-str { color: #4ade80; }
-.code-num { color: #facc15; }
-.code-prop { color: #38bdf8; }
-.code-comment { color: #71717a; }
+.code-str { color: var(--code-str); }
+.code-num { color: var(--code-num); }
+.code-prop { color: var(--code-prop); }
+.code-comment { color: var(--code-comment); }
 
 .sandbox-container {
-  background: #0c0c0e;
+  background: var(--surface-deep);
+  color: var(--fg);
   border: 2px solid var(--border);
   padding: 32px;
   margin-top: 32px;
@@ -824,17 +849,15 @@ body {
 }
 
 .switcher-btn {
-  font-family: var(--font-display);
-  font-size: 12px;
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  padding: 10px 24px;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 700;
+  padding: 12px 24px;
   background: transparent;
   color: var(--muted-fg);
   border: none;
   cursor: pointer;
-  transition: all var(--transition-color);
+  transition: background-color var(--transition-color), color var(--transition-color);
 }
 .switcher-btn.active {
   background: var(--accent);
@@ -849,11 +872,13 @@ body {
 
 .pricing-card.featured {
   border-color: var(--accent);
-  background: #111114;
+  background: var(--surface-elevated);
+  color: var(--fg);
 }
 
 .price-num {
   font-family: var(--font-display);
+  font-variant-numeric: tabular-nums;
   font-size: clamp(3rem, 6vw, 4.5rem);
   font-weight: 800;
   color: var(--fg);
@@ -872,7 +897,7 @@ body {
 .pricing-feature-list li {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
   font-size: 14px;
   color: var(--muted-fg);
 }
@@ -944,7 +969,8 @@ body {
    FOOTER (BRUTALIST FULL BLEED)
    ========================================================================== */
 .footer-section {
-  background: #000000;
+  background: var(--surface-ink);
+  color: var(--fg);
   border-top: 2px solid var(--border);
   padding: 80px 0 40px 0;
 }
@@ -957,12 +983,10 @@ body {
 }
 
 .footer-col-title {
-  font-family: var(--font-display);
+  font-family: var(--font-sans);
   font-size: 13px;
-  font-weight: 800;
-  text-transform: uppercase;
+  font-weight: 700;
   color: var(--accent);
-  letter-spacing: 0.08em;
   margin-bottom: 20px;
 }
 
@@ -990,10 +1014,9 @@ body {
   justify-content: space-between;
   padding-top: 32px;
   border-top: 1px solid var(--border);
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: 12px;
   color: var(--muted-fg);
-  text-transform: uppercase;
 }
 
 /* ==========================================================================
@@ -1064,7 +1087,7 @@ body {
   width: 100%;
   background: var(--bg);
   border: 2px solid var(--border);
-  padding: 10px 14px;
+  padding: 12px 16px;
   font-family: var(--font-mono);
   font-size: 13px;
   color: var(--fg);
@@ -1080,26 +1103,24 @@ body {
 }
 
 .docs-group-title {
-  font-family: var(--font-display);
-  font-size: 11px;
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 700;
   color: var(--accent);
-  margin-bottom: 10px;
+  margin-bottom: 12px;
 }
 
 .docs-nav-link {
   display: flex;
   align-items: center;
   gap: 8px;
-  padding: 8px 10px;
+  padding: 8px 12px;
   font-family: var(--font-mono);
   font-size: 13px;
   color: var(--muted-fg);
   text-decoration: none;
   border: 1px solid transparent;
-  transition: all var(--transition-color);
+  transition: background-color var(--transition-color), color var(--transition-color), border-color var(--transition-color);
 }
 .docs-nav-link:hover {
   background: var(--muted);
@@ -1139,15 +1160,14 @@ body {
 .doc-auth-badge {
   background: var(--muted);
   border: 1px solid var(--border);
-  font-family: var(--font-mono);
-  font-size: 11px;
+  font-family: var(--font-sans);
+  font-size: 12px;
   padding: 4px 8px;
   color: var(--muted-fg);
-  text-transform: uppercase;
 }
 
 .pill-scope {
-  background: rgba(223, 225, 4, 0.1);
+  background: var(--pill-scope-bg);
   border: 1px solid var(--accent);
   color: var(--accent);
   font-family: var(--font-mono);
@@ -1160,24 +1180,23 @@ body {
   font-family: var(--font-mono);
   font-size: 12px;
   font-weight: 800;
-  padding: 4px 10px;
-  text-transform: uppercase;
+  padding: 4px 12px;
 }
 .method-pill.get {
-  background: #0284c7;
-  color: #ffffff;
+  background: var(--method-get-bg);
+  color: var(--white-ink);
 }
 .method-pill.post {
   background: var(--accent);
   color: var(--accent-fg);
 }
 .method-pill.patch {
-  background: #eab308;
-  color: #000000;
+  background: var(--method-patch-bg);
+  color: var(--accent-fg);
 }
 .method-pill.delete {
-  background: #ef4444;
-  color: #ffffff;
+  background: var(--method-delete-bg);
+  color: var(--white-ink);
 }
 
 .doc-table {
@@ -1192,11 +1211,9 @@ body {
   background: var(--muted);
   padding: 12px 16px;
   text-align: left;
-  font-family: var(--font-display);
-  font-size: 11px;
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 700;
   color: var(--fg);
   border-bottom: 2px solid var(--border);
 }
@@ -1206,13 +1223,14 @@ body {
   color: var(--muted-fg);
 }
 .doc-table tr:hover td {
-  background: rgba(255, 255, 255, 0.02);
+  background: var(--table-row-hover);
   color: var(--fg);
 }
 
 .response-card {
   border: 2px solid var(--border);
-  background: #000000;
+  background: var(--surface-ink);
+  color: var(--fg);
   margin: 20px 0;
 }
 
@@ -1229,12 +1247,12 @@ body {
   font-family: var(--font-mono);
   font-size: 11px;
   font-weight: 700;
-  padding: 3px 8px;
+  padding: 4px 8px;
 }
-.status-200 { background: rgba(34, 197, 94, 0.2); color: #4ade80; border: 1px solid #22c55e; }
-.status-400 { background: rgba(245, 158, 11, 0.2); color: #fbbf24; border: 1px solid #f59e0b; }
-.status-404 { background: rgba(239, 68, 68, 0.2); color: #f87171; border: 1px solid #ef4444; }
-.status-500 { background: rgba(239, 68, 68, 0.3); color: #fca5a5; border: 1px solid #ef4444; }
+.status-200 { background: var(--status-200-bg); color: var(--status-200-fg); border: 1px solid var(--status-200-border); }
+.status-400 { background: var(--status-400-bg); color: var(--status-400-fg); border: 1px solid var(--status-400-border); }
+.status-404 { background: var(--status-404-bg); color: var(--status-404-fg); border: 1px solid var(--status-404-border); }
+.status-500 { background: var(--status-500-bg); color: var(--status-500-fg); border: 1px solid var(--status-404-border); }
 
 .copy-toast {
   position: fixed;
@@ -1246,7 +1264,7 @@ body {
   font-size: 13px;
   font-weight: 700;
   padding: 12px 20px;
-  border: 2px solid #000000;
+  border: 2px solid var(--accent-fg);
   display: none;
   z-index: 9999;
 }
